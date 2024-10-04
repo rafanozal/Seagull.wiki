@@ -72,6 +72,8 @@ Let's do something easy, just change individual cells' values:
         print(my_df)
 ```
 
+As you can see, row 0 columns from A 0 to 3 have all changed to values similar to "1".
+
 ```python
    A    B    C          D   D  E   D
 一  1  1.0  one 2001-01-20 NaT  0 NaT
@@ -81,25 +83,107 @@ Let's do something easy, just change individual cells' values:
 五  0  0.0    0        NaT NaT  0 NaT
 ```
 
-```python
-```
+Mixing indexes and column names is also allowed:
 
 ```python
+        print("---------------------------------------------------------------")
+        print(" 2.- Setting individual cells values by column name")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_df[1,"A"] = 2
+        my_df[1,"B"] = 2.0
+        my_df[1,"C"] = "two"
+        my_df[1,"D"] = pd.to_datetime('02/20/2002')
+
+        print(my_df)
 ```
 
-```python
-```
+We obtained a similar result, changing row 1 in columns A to D to the "2" value. But notice that the column "D" is ambiguous! there are several columns named "D". All changed values.
+
+If you wish to avoid this behavior, a great practice in data analysis is naming your columns with unique variables 👏. Or identify them by index as before 🤗.
 
 ```python
+   A    B    C          D          D  E          D
+一  1  1.0  one 2001-01-20        NaT  0        NaT
+二  2  2.0  two 2002-02-20 2002-02-20  0 2002-02-20
+三  0  0.0    0        NaT        NaT  0        NaT
+四  0  0.0    0        NaT        NaT  0        NaT
+五  0  0.0    0        NaT        NaT  0        NaT
 ```
 
-```python
-```
+Sometimes you will like to do filtering by boolean logic. For example, find all rows where AGE == 25 or columns that follow a particular regular expression. In that case, you would like to do boolean filtering, like this:
 
 ```python
+        print("---------------------------------------------------------------")
+        print(" 3.- Accessing data with both integer and arbitrary booleans")
+        print("     filters, at the same time!")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_df[2 , [True, False, False, False, False, True, False ] ] = 3
+
+        print(my_df)
 ```
 
+In our case, for row 2 only, we selected columns that are of integer type and set them to 3. Let's see the results:
+
 ```python
+   A    B    C          D          D  E          D
+一  1  1.0  one 2001-01-20        NaT  0        NaT
+二  2  2.0  two 2002-02-20 2002-02-20  0 2002-02-20
+三  3  0.0    0        NaT        NaT  3        NaT
+四  0  0.0    0        NaT        NaT  0        NaT
+五  0  0.0    0        NaT        NaT  0        NaT
+```
+
+A less common operation is to select rows by their name. Usually, we would just leave them named from 0 to N. In this example, we named with Unicode symbols from "一"(1) to "十"(10). But remember, row indexes, the same as column indexes, start with zero!
+
+In this example, we change columns "四"(4) to "七"(7) to the value "four" of the different types. But notice that we change the columns in each line so the numbers are written in a diagonal from top to bottom.
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 4.- Setting individual cells values by row name")
+        print("     in diagonal fashion")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_df["四",0]   = 4
+        my_df["五",1]   = 4.0
+        my_df["六",2]   = "four"
+        my_df["七",3]   = pd.to_datetime('04/04/2004')
+
+        print(my_df.print_all_data())
+```
+
+Let's see the results. We are modifying values beyond the default top 5 rows short view, so we will display the complete data frame instead of the first 5 columns.
+
+```python
+   A    B     C          D          D  E          D
+一  1  1.0   one 2001-01-20        NaT  0        NaT
+二  2  2.0   two 2002-02-20 2002-02-20  0 2002-02-20
+三  3  0.0     0        NaT        NaT  3        NaT
+四  4  0.0     0        NaT        NaT  0        NaT
+五  0  4.0     0        NaT        NaT  0        NaT
+六  0  0.0  four        NaT        NaT  0        NaT
+七  0  0.0     0 2004-04-04        NaT  0        NaT
+八  0  0.0     0        NaT        NaT  0        NaT
+九  0  0.0     0        NaT        NaT  0        NaT
+十  0  0.0     0        NaT        NaT  0        NaT
+```
+
+The rest of the examples will be about boolean filtering and slicing.
+Now we are going to use boolean filtering with both rows and columns at the same time:
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 5.- Accessing data with lists of arbitrary booleans filters")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_df[[False, False, False, False, True, True, False, False, False, False ] , [True, False, False, False, False, True, False ] ] = 5
+
+        print(my_df)
 ```
 
 ```python
