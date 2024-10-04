@@ -7,7 +7,17 @@ The package maintains a high level of syntax consistency, making it easier for u
 
 Let's see some examples! You can find these in [2_Examples_Read_and_Write.py](../blob/master/2_Examples_Read_and_Write.py)
 
+## 0 - Creating a Seagull object
+
+Let's start by creating an empty Seagull with arbitrary row and column names.
+Notice that column "D" repeat several times in a non-consecutive way.
+
 ```python
+        print("---------------------------------------------------------------")
+        print(" 0.- Creating a Seagull object")
+        print("---------------------------------------------------------------")
+        print()
+
         # Create a new DF
         my_df = Seagull(10,7, ["int","float","str", "date","date", "int", "date"])
 
@@ -15,43 +25,75 @@ Let's see some examples! You can find these in [2_Examples_Read_and_Write.py](..
         my_df.rename_columns(["A","B","C","D","D","E","D"])
         my_df.rename_rows(["一","二","三","四","五","六","七", "八", "九", "十"])
 
-        # (1) Set a few individual cell values
+        print(my_df)
+```
+
+The data frame is currently in this state:
+
+```python
+---------------
+ rows x columns: 10 x 7
+---------------
+ Datatypes:    
+     0 | A : int64
+     1 | B : float64
+     2 | C : object
+     3 | D : datetime64[ns]
+     4 | D : datetime64[ns]
+     5 | E : int64
+     6 | D : datetime64[ns]
+---------------
+    Preview    
+---------------
+   A    B  C   D   D  E   D
+一  0  0.0  0 NaT NaT  0 NaT
+二  0  0.0  0 NaT NaT  0 NaT
+三  0  0.0  0 NaT NaT  0 NaT
+四  0  0.0  0 NaT NaT  0 NaT
+五  0  0.0  0 NaT NaT  0 NaT
+---------------
+```
+
+The data types are not going to change for this example. To avoid clustering, we will show the data content from now on.
+
+Let's do something easy, just change individual cells' values:
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 1.- Setting individual cells values")
+        print("---------------------------------------------------------------")
+        print()
+
         my_df[0,0]   = 1
         my_df[0,1]   = 1.0
         my_df[0,2]   = "one"
         my_df[0,3]   = pd.to_datetime('01/20/2001')
 
-        # (2)  Set individual cells by column name
-        my_df[1,"A"] = 2
-        my_df[1,"B"] = 2.0
-        my_df[1,"C"] = "two"
-        my_df[1,"D"] = pd.to_datetime('02/20/2002')
-
-        # (3)  Set individual cells by a list of bools (list and np.arrays)
-        my_df[2 , [True, False, False, False, False, True, False ] ] = 3
-
-        # (4)  Set a few individual cell values in a diagonal fashion
-        my_df["四",0]   = 4
-        my_df["五",1]   = 4.0
-        my_df["六",2]   = "four"
-        my_df["七",3]   = pd.to_datetime('04/04/2004')
-
-        # (5)  Set individual cells by a list of bools
-        my_df[[False, False, False, False, True, True, False, False, False, False ] , [True, False, False, False, False, True, False ] ] = 5
-
-        # (6)  With variables as list
-        my_row_filter    = [False, False, False, False, False, False, True, True, False, False]
-        my_column_filter = [True, False, False, False, False, True, False ]
-        my_df[ my_row_filter, my_column_filter  ] = 6
-
-        # (7)  With variables as np.array
-        my_row_filter    = np.array([False, False, False, False, False, False, False, False, True, True])
-        my_column_filter = np.array([True, False, False, False, False, True, False ])
-        my_df[ my_row_filter, my_column_filter  ] = 7
-
-        # Take a look inside
         print(my_df)
-        print(my_df.print_all_data())
+```
+
+```python
+   A    B    C          D   D  E   D
+一  1  1.0  one 2001-01-20 NaT  0 NaT
+二  0  0.0    0        NaT NaT  0 NaT
+三  0  0.0    0        NaT NaT  0 NaT
+四  0  0.0    0        NaT NaT  0 NaT
+五  0  0.0    0        NaT NaT  0 NaT
+```
+
+```python
+```
+
+```python
+```
+
+```python
+```
+
+```python
+```
+
+```python
 ```
 
 ```python
