@@ -10,7 +10,7 @@ Seagull is a pandas wrapper for Python that allows for quick data analysis with 
 
 # Tutorial
 
-[2.- Examples for reading and writing data](2_Examples_Read_and_Write)
+[0.- Installation](2_Examples_Read_and_Write)
 
 [2.- Examples for reading and writing data](2_Examples_Read_and_Write)
 
