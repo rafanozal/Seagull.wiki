@@ -292,3 +292,5 @@ table.css3 tbody tr + tr td:nth-child(2) {
 </tr>
 </tbody>
 </table>
+
+We will see examples of dtypes castings in (TODO FILL CASTING CHAPTER)
