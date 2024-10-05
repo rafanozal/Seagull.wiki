@@ -63,6 +63,60 @@ This will show you the dimension (" rows x columns: "), and the datatypes in "Da
 ---------------
 ```
 
+### 2.- Creating a Seagull object with given dimensions
+
+A Seagull object can also be initialized with a given dimension, such as this:
+
+```python
+    print("---------------------------------------------------------------")
+    print(" 2.- With given dimensions")
+    print("---------------------------------------------------------------")
+    print()
+
+    my_dF = Seagull(5,4)
+    print(my_dF)
+```
+
+Which will create this data:
+
+```python
+     0    1    2    3
+0  0.0  0.0  0.0  0.0
+1  0.0  0.0  0.0  0.0
+2  0.0  0.0  0.0  0.0
+3  0.0  0.0  0.0  0.0
+4  0.0  0.0  0.0  0.0
+```
+
+### 2.- Creating a Seagull object with given dimensions
+
+A Seagull object can also be initialized with a given dimension, such as this:
+
+```python
+
+```
+
+```python
+```
+
+```python
+```
+
+```python
+```
+
+```python
+```
+
+```python
+```
+
+```python
+```
+
+```python
+```
+
 ```python
 ```
 
