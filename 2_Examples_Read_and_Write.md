@@ -307,7 +307,165 @@ one
 2088-08-28 00:00:00
 ```
 
+Here we see how to mix row index and column name:
+
 ```python
+        print("---------------------------------------------------------------")
+        print(" 2.- By index and column name")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_value_05 = my_df[1,"A"]
+        my_value_06 = my_df[1,"B"]
+        my_value_07 = my_df[1,"C"]
+        my_value_08 = my_df[1,"D"]
+
+        print(my_value_05)
+        print(my_value_06)
+        print(my_value_07)
+        print(my_value_08)
+```
+
+Notice that column "D" is a common name, so instead of returning a single date, it returns a data frame (dtype: object) with one row (Name: 二), which contains the three columns "D" available.
+
+```python
+2
+8.0
+eight
+D    2002-02-20 00:00:00
+D    2002-02-20 00:00:00
+D    2002-02-20 00:00:00
+Name: 二, dtype: object
+```
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 3.- By index and bool list")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_value_09 = my_df[2 , [True, False, False, False, False, True, False ] ]
+
+        print(my_value_09)
+```
+
+```python
+A    8
+E    8
+Name: 三, dtype: object
+```
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 4.- By row name and index")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_value_10 = my_df["四",0]
+        my_value_11 = my_df["五",1]
+        my_value_12 = my_df["六",2]
+        my_value_13 = my_df["七",3]
+
+        print(my_value_10)
+        print(my_value_11)
+        print(my_value_12)
+        print(my_value_13)
+```
+
+```python
+8
+8.0
+four
+2004-04-04 00:00:00
+```
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 5.- By bool lists")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_value_14 = my_df[[False, False, False, False, True, True, False, False, False, False ] , [True, False, False, False, False, True, False ] ]
+
+        print(my_value_14)
+```
+
+```python
+   A  E
+五  5  5
+六  5  5
+```
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 6.- By np.arrays")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_value_15 = my_df[ my_row_filter, my_column_filter  ]
+
+        print(my_value_15)
+```
+
+```python
+   A  E
+九  7  7
+十  7  7
+```
+
+```python
+        print("---------------------------------------------------------------")
+        print(" 7.- By combination of symbols")
+        print("---------------------------------------------------------------")
+        print()
+
+        my_value_16 = my_df[2:4,my_column_filter]
+        my_value_17 = my_df["B"]
+        my_value_18 = my_df[1:3,2]
+        my_value_19 = my_df[0,3:5]
+        my_value_20 = my_df[3:5,3:5]
+
+        print()
+        print(my_value_16)
+        print()
+        print(my_value_17)
+        print()
+        print(my_value_18)
+        print()
+        print(my_value_19)
+        print()
+        print(my_value_20)
+        print()
+```
+
+```python
+   A  E
+三  8  8
+四  8  8
+
+一    8.0
+二    8.0
+三    8.0
+四    8.0
+五    8.0
+六    8.0
+七    8.0
+八    8.0
+九    8.0
+十    8.0
+Name: B, dtype: float64
+
+二    eight
+三    eight
+Name: C, dtype: object
+
+D    2088-08-28 00:00:00
+D    2088-08-28 00:00:00
+Name: 一, dtype: object
+
+           D          D
+四 2088-08-28 2088-08-28
+五 2088-08-28 2088-08-28
 ```
 
 ```python
@@ -316,8 +474,24 @@ one
 ```python
 ```
 
+## Copies
+
+While Python does not support pointers like C++, you can achieve similar behavior by using mutable types within a DataFrame. This allows changes made to an object accessed from a DataFrame to be reflected within the DataFrame itself. However, this approach requires careful management of data types and an understanding of mutability in Python. For typical use cases involving standard data types (integers, floats, strings), it's more common to explicitly update the DataFrame when changes are needed.
+
+So this code:
+
 ```python
+        my_value_01 = 100
+        print(my_df[0,0])
 ```
+
+Will still return whatever value was in the data frame before the value change:
+
+```python
+1
+```
+
+However, there are common methods and tools used to integrate C++ with Python in cases where performance is critical, such as Cython, ctypes, CFFI (C Foreign Function Interface), pybind11, or Boost.Python.
 
 ## Limitations
 
