@@ -1,5 +1,5 @@
 
-# Versatility, flexibility, and enhanced Syntax Consistency:
+# Versatility, flexibility, and enhanced R/W Syntax Consistency:
 
 One of the standout features of this package is its versatility and flexibility in handling data. Unlike the traditional pandas DataFrame, where users need to manage different selectors like iloc, loc, and column names, this package introduces a unified approach. It consistently uses the [] operator, allowing users to input any combination of indices, column names, slices (ie 1:5), or boolean arrays. The package intelligently interprets these inputs to perform the desired operation, significantly simplifying the syntax and making the code more intuitive.
 
