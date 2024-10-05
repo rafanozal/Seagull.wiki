@@ -212,22 +212,74 @@ WARNING: More dtpyes than columns!
 ```
 ## Panda examples
 
-```python
-```
+Since a Seagull links a panda as an underline data structure, is quite straightforward to create a Seagull object from a panda. However, the Python syntax doesn't allow for overriding constructors as C++ does. Twikking with the input parameters makes it possible to allow multiple definitions, but the base code is too complex already in order to allow for multiple construction definitions seeing so far.
+
+For that reason, we can create it using a class method instead, like this:
 
 ```python
+    print("---------------------------------------------------------------")
+    print(" 7.- Creating from pandas dataframe")
+    print("---------------------------------------------------------------")
+    print()
+
+    # Defining the data for each column
+    data = {
+        'ID': [1, 2, 3, 4, 5],                                                # Integer data
+        'Weight': [60.5, 70.2, 55.9, 85.3, 68.7],                             # Float data
+        'Birthday': pd.to_datetime(['1990-01-01', '1992-05-15', '1985-07-30',
+                                    '1988-11-25', '1993-03-05']),             # Date data
+        'Name': ['Alice', 'Bob', 'Charlie', 'David', 'Eva'],                  # String data
+        'Nationality': pd.Categorical(['American', 'British', 'Canadian',
+                                       'Dutch', 'Estonian'])                  # Categorical data
+    }
+
+    # Create DataFrame
+    my_panda_df   = pd.DataFrame(data)
+
+    # Convert to Seagull object
+    my_seagull_dF = Seagull.from_pandasDF(my_panda_df)
+
+    # Show the data
+    print(my_seagull_dF)
+
 ```
+
+This will make the following output:
+
+```python
+   ID  Weight   Birthday     Name Nationality
+0   1    60.5 1990-01-01    Alice    American
+1   2    70.2 1992-05-15      Bob     British
+2   3    55.9 1985-07-30  Charlie    Canadian
+3   4    85.3 1988-11-25    David       Dutch
+4   5    68.7 1993-03-05      Eva    Estonian
+```
+
+As you can see, we initialized one of the columns to categorical data. We will describe categorical methods later in (TODO INCLUDE LINK).
 
 A Seagull can also be initialized with only a Panda series. However, this can be interpreted in two ways. Do you want to make a DF of dimensions 1 x Length of the series? Or do you want to make a DF of the dimensions Length of the series x 1?
 
-
-
 ```python
+    print("---------------------------------------------------------------")
+    print(" 8.- Creating from pandas series")
+    print("---------------------------------------------------------------")
+    print()
+
+    my_panda_series = my_panda_df['ID']
+
+    my_seagull_dF   = Seagull.from_pandasSeries(my_panda_series)
+    print(my_seagull_dF)
 ```
 
 By default, we choose the second case, as the panda series comes with an explicitly declared type.
 
 ```python
+   ID
+0   1
+1   2
+2   3
+3   4
+4   5
 ```
 
 However, you can transpose any Seagull object. This is not as simple as it sounds. Transpose of matrices when all columns have the same dtypes is trivial. But when mixed this might lead to unwanted or even impossible data castings.
