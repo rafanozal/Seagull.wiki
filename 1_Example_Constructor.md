@@ -186,6 +186,8 @@ WARNING!: Uknown serie type (WHAT?), using float instead
 4  0.0  0 NaT NaT
 ```
 
+### 6.- Incorrect types (con)
+
 It might happen that you use too many types, such as this:
 
 ```python
@@ -211,6 +213,8 @@ WARNING: More dtpyes than columns!
 4  0  0.0  0 NaT
 ```
 ## Panda examples
+
+### 7.- Creating from pandas dataframe
 
 Since a Seagull links a panda as an underline data structure, is quite straightforward to create a Seagull object from a panda. However, the Python syntax doesn't allow for overriding constructors as C++ does. Twikking with the input parameters makes it possible to allow multiple definitions, but the base code is too complex already in order to allow for multiple construction definitions seeing so far.
 
@@ -256,6 +260,8 @@ This will make the following output:
 ```
 
 As you can see, we initialized one of the columns to categorical data. We will describe categorical methods later in (TODO INCLUDE LINK).
+
+### 8.- Creating from pandas series
 
 A Seagull can also be initialized with only a Panda series. However, this can be interpreted in two ways. Do you want to make a DF of dimensions 1 x Length of the series? Or do you want to make a DF of the dimensions Length of the series x 1?
 
