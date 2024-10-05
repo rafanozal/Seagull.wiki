@@ -125,7 +125,7 @@ Keep in mind that future versions of Pandas (2.2.0>) will not allow creating pan
 ---------------
 ```
 
-## 4.- With types only and no dimensions"
+### 4.- With types only and no dimensions"
 
 You don't need to declare dimensions if you don't want to. The default dimensions are 3 rows and 4 columns. If you only give a row number, you still have four columns. If you declare the types only and not the column number, the column number will be adjusted automatically to the number of given types:
 
@@ -154,6 +154,8 @@ No column was given, but the default is 4 columns. Since you gave the list of dt
 8  0  0.0  0 NaT  0  0.0
 9  0  0.0  0 NaT  0  0.0
 ```
+
+### 5.- With incorrect types"
 
 Wrong dtypes are ignored and set as float64 as default. In this example, we are doing two wrong things:
 
@@ -208,12 +210,39 @@ WARNING: More dtpyes than columns!
 3  0  0.0  0 NaT
 4  0  0.0  0 NaT
 ```
+## Panda examples
 
 ```python
 ```
 
 ```python
 ```
+
+A Seagull can also be initialized with only a Panda series. However, this can be interpreted in two ways. Do you want to make a DF of dimensions 1 x Length of the series? Or do you want to make a DF of the dimensions Length of the series x 1?
+
+
+
+```python
+```
+
+By default, we choose the second case, as the panda series comes with an explicitly declared type.
+
+```python
+```
+
+However, you can transpose any Seagull object. This is not as simple as it sounds. Transpose of matrices when all columns have the same dtypes is trivial. But when mixed this might lead to unwanted or even impossible data castings.
+
+This is the casting we provided in the transpose method, or any other method that needs casting. Original dtypes are the rows, and desired dtypes are the columns:
+
+|               | Bool          | Int           | Float         | String        | Category      | Date          |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Bool          | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| Int           | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| Float         | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| String        | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| Category      | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+| Date          | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  | Content Cell  |
+
 
 ```python
 ```
