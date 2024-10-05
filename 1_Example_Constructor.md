@@ -88,12 +88,125 @@ Which will create this data:
 4  0.0  0.0  0.0  0.0
 ```
 
-### 2.- Creating a Seagull object with given dimensions
+### 3.- Creating a Seagull object with given dimensions and data types
 
-A Seagull object can also be initialized with a given dimension, such as this:
+A Seagull object can also be initialized with given datatypes. Such as this:
 
 ```python
+    print("---------------------------------------------------------------")
+    print(" 3.- With given dimensions and types")
+    print("---------------------------------------------------------------")
+    print()
 
+    my_dF = Seagull(5,4, ["int","float","str", "date"])
+    print(my_dF.str_overview())
+```
+
+Keep in mind that future versions of Pandas (2.2.0>) will not allow creating pandas without explicit datatypes declaration, as opposed to current versions in which automatic best casting is allowed. In Seagull, the automatic datatype is float64, and you do not need to declare that:
+
+```python
+---------------
+ rows x columns: 5 x 4
+---------------
+ Datatypes:    
+     0 | 0 : int64
+     1 | 1 : float64
+     2 | 2 : object
+     3 | 3 : datetime64[ns]
+---------------
+    Preview    
+---------------
+   0    1  2   3
+0  0  0.0  0 NaT
+1  0  0.0  0 NaT
+2  0  0.0  0 NaT
+3  0  0.0  0 NaT
+4  0  0.0  0 NaT
+---------------
+```
+
+## 4.- With types only and no dimensions"
+
+You don't need to declare dimensions if you don't want to. The default dimensions are 3 rows and 4 columns. If you only give a row number, you still have four columns. If you declare the types only and not the column number, the column number will be adjusted automatically to the number of given types:
+
+```python
+    print("---------------------------------------------------------------")
+    print(" 4.- With types only and no dimensions")
+    print("---------------------------------------------------------------")
+    print()
+
+    my_dF = Seagull(10, dtypes = ["int","float","str", "date"])
+    print(my_dF)
+```
+
+No column was given, but the default is 4 columns. Since you gave the list of dtypes, now the total columns are adjusted to the length of the given types.
+
+```python
+   0    1  2   3  4    5
+0  0  0.0  0 NaT  0  0.0
+1  0  0.0  0 NaT  0  0.0
+2  0  0.0  0 NaT  0  0.0
+3  0  0.0  0 NaT  0  0.0
+4  0  0.0  0 NaT  0  0.0
+5  0  0.0  0 NaT  0  0.0
+6  0  0.0  0 NaT  0  0.0
+7  0  0.0  0 NaT  0  0.0
+8  0  0.0  0 NaT  0  0.0
+9  0  0.0  0 NaT  0  0.0
+```
+
+Wrong dtypes are ignored and set as float64 as default. In this example, we are doing two wrong things:
+
+```python
+    print("---------------------------------------------------------------")
+    print(" 5.- With wrong types and less types than dimensions")
+    print("---------------------------------------------------------------")
+    print()
+    
+    my_dF = Seagull(5,4, ["WHAT?", "str", "date"])
+    print(my_dF)
+```
+
+First, we are given "WHAT?" as a type, which doesn't exist. This will prompt a warning and change it to float instead. Secondly, we chose 4 columns in total, but we only gave 3 types. This will prompt another warning saying that we will use the last type ("date") to fill out the columns that are missing. In this case, one more column will be set to "date" type. 
+
+```python
+WARNING!: Fewer dtpyes than columns!
+
+          I'm using the last one to fill the rest.
+
+WARNING!: Uknown serie type (WHAT?), using float instead
+
+     0  1   2   3
+0  0.0  0 NaT NaT
+1  0.0  0 NaT NaT
+2  0.0  0 NaT NaT
+3  0.0  0 NaT NaT
+4  0.0  0 NaT NaT
+```
+
+It might happen that you use too many types, such as this:
+
+```python
+    print("---------------------------------------------------------------")
+    print(" 6.- With more types than dimensions")
+    print("---------------------------------------------------------------")
+    print()
+
+    my_dF = Seagull(5,4, ["int","float","str", "date", "date"])
+    print(my_dF)
+```
+
+```python
+WARNING: More dtpyes than columns!
+
+         I'm ignoring the extra ones.
+
+   0    1  2   3
+0  0  0.0  0 NaT
+1  0  0.0  0 NaT
+2  0  0.0  0 NaT
+3  0  0.0  0 NaT
+4  0  0.0  0 NaT
 ```
 
 ```python
@@ -104,28 +217,3 @@ A Seagull object can also be initialized with a given dimension, such as this:
 
 ```python
 ```
-
-```python
-```
-
-```python
-```
-
-```python
-```
-
-```python
-```
-
-```python
-```
-
-```python
-```
-
-```python
-```
-
-The data frame is currently in this state:
-
-Seagull works with Pandas as the underlying data handling. As such, a Seagull object can be created from either a Panda Data Frame or Panda Series
