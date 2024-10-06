@@ -105,7 +105,7 @@ A Seagull object can also be initialized with given datatypes. Such as this:
 Keep in mind that future versions of Pandas (2.2.0>) will not allow creating pandas without explicit datatypes declaration, as opposed to current versions in which automatic best casting is allowed. You might be noticing these warnings if you are using the current version of pandas in 2024:
 
 ```bash
-Setting an item of incompatible dtype is deprecated
+FutureWarning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas
 ```
 
 In Seagull, the automatic datatype is float64, and you do not need to declare that:
